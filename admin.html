@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Fonda Las Flores</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Botón de regreso */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            padding: 0.8rem 1.5rem;
+            margin: 1.5rem 2rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .back-button:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Panel de administración */
+        .admin-panel {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        /* Pestañas */
+        .admin-tabs {
+            display: flex;
+            background-color: var(--light-color);
+            border-bottom: 1px solid #ddd;
+        }
+
+        .admin-tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+        }
+
+        .admin-tab:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .admin-tab.active {
+            background-color: white;
+            border-bottom: 3px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Contenido de pestañas */
+        .tab-content {
+            padding: 2rem;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Estadísticas rápidas */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .quick-stat {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-left: 4px solid var(--accent-color);
+            transition: transform 0.3s;
+        }
+
+        .quick-stat:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Botones de acción */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-add {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-add:hover {
+            background-color: #219653;
+        }
+
+        .btn-edit {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-delete {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-cancel {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background-color: #7f8c8d;
+        }
+
+        .btn-save {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-save:hover {
+            background-color: #219653;
+        }
+
+        /* Filtros y búsqueda */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select, .search-box input {
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            min-width: 150px;
+        }
+
+        .search-box {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+        }
+
+        /* Lista de productos */
+        .products-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--accent-color);
+            transition: all 0.3s;
+        }
+
+        .product-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-category {
+            color: #666;
+            font-size: 0.9rem;
+            background-color: #f0f0f0;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin: 0 1.5rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Área de mensajes */
+        #message-area {
+            margin-bottom: 1.5rem;
+            min-height: 50px;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .message.error {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--danger-color);
+            border-left: 4px solid var(--danger-color);
+        }
+
+        /* Estadísticas avanzadas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .stat-list {
+            list-style: none;
+        }
+
+        .stat-list li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stat-list li:last-child {
+            border-bottom: none;
+        }
+
+        .stat-list .product-name {
+            font-weight: 500;
+        }
+
+        .stat-list .product-count {
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        /* Gestión de categorías */
+        .categories-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .category-tag {
+            background: white;
+            padding: 1rem;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .category-tag:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .category-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* NUEVOS ESTILOS PARA SUBCATEGORÍAS E IMÁGENES */
+        .subcategory-tag {
+            background: #f8f9fa;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            border: 1px solid #e9ecef;
+        }
+
+        .product-image-preview {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 1rem;
+            border: 2px solid #e9ecef;
+        }
+
+        .image-upload-container {
+            border: 2px dashed #ddd;
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .image-upload-container:hover {
+            border-color: var(--accent-color);
+            background-color: #f8f9fa;
+        }
+
+        .image-upload-container.dragover {
+            border-color: var(--success-color);
+            background-color: rgba(39, 174, 96, 0.1);
+        }
+
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: var(--radius);
+            margin: 1rem auto;
+            display: none;
+        }
+
+        .subcategories-container {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--radius);
+        }
+
+        .subcategory-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            background: white;
+            border-radius: 4px;
+        }
+
+        /* Modales */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .modal h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-tabs {
+                flex-direction: column;
+            }
+            
+            .product-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .product-price {
+                margin: 0;
+            }
+            
+            .product-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .action-buttons, .filters {
+                flex-direction: column;
+            }
+            
+            .filter-select {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <div class="logo-text">
+                <h1>Fonda Las Flores</h1>
+                <p>Panel de Administración</p>
+            </div>
+        </div>
+        <div class="admin-info">
+            <div class="admin-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div>
+                <div>Administrador</div>
+                <small>Última conexión: Hoy</small>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Botón de regreso -->
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Volver al Sitio Principal
+    </a>
+    
+    <!-- Contenedor principal -->
+    <div class="container">
+        <h2 class="section-title">Panel de Administración</h2>
+        
+        <!-- Panel de administración -->
+        <div class="admin-panel">
+            <!-- Pestañas -->
+            <div class="admin-tabs">
+                <div class="admin-tab active" data-tab="products">Gestionar Productos</div>
+                <div class="admin-tab" data-tab="stats">Estadísticas</div>
+                <div class="admin-tab" data-tab="categories">Gestión de Categorías</div>
+            </div>
+            
+            <!-- Contenido de pestaña: Productos -->
+            <div class="tab-content active" id="products-tab">
+                <!-- Estadísticas rápidas -->
+                <div class="quick-stats">
+                    <div class="quick-stat">
+                        <div class="stat-value" id="quick-total">0</div>
+                        <div class="stat-label">Productos Totales</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="stat-value" id="quick-categories">0</div>
+                        <div class="stat-label">Categorías Activas</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="stat-value" id="quick-avg">$0.00</div>
+                        <div class="stat-label">Precio Promedio</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="stat-value" id="quick-sales">0</div>
+                        <div class="stat-label">Ventas Totales</div>
+                    </div>
+                </div>
+                
+                <!-- Botones de acción -->
+                <div class="action-buttons">
+                    <button class="btn btn-add" onclick="openAddProductModal()">
+                        <i class="fas fa-plus"></i> Agregar Producto
+                    </button>
+                    <div class="filters">
+                        <select class="filter-select" id="category-filter" onchange="filterProducts()">
+                            <option value="">Todas las categorías</option>
+                            <!-- Las opciones se llenarán dinámicamente -->
+                        </select>
+                        <select class="filter-select" id="sort-by" onchange="sortProducts()">
+                            <option value="name">Ordenar por nombre</option>
+                            <option value="price">Ordenar por precio</option>
+                            <option value="category">Ordenar por categoría</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Buscar productos por nombre o categoría...">
+                </div>
+                
+                <div id="message-area"></div>
+                
+                <div class="products-list" id="products-list">
+                    <!-- Los productos se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+            
+            <!-- Contenido de pestaña: Estadísticas -->
+            <div class="tab-content" id="stats-tab">
+                <h3>Estadísticas de Ventas</h3>
+                <p>Análisis de productos más y menos vendidos.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Productos Más Vendidos</h3>
+                        <ul class="stat-list" id="top-products">
+                            <!-- Se llenará dinámicamente -->
+                        </ul>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Productos Menos Vendidos</h3>
+                        <ul class="stat-list" id="bottom-products">
+                            <!-- Se llenará dinámicamente -->
+                        </ul>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Categorías Más Populares</h3>
+                        <ul class="stat-list" id="top-categories">
+                            <!-- Se llenará dinámicamente -->
+                        </ul>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Resumen de Ventas</h3>
+                        <div class="quick-stats">
+                            <div class="quick-stat">
+                                <div class="stat-value" id="total-sales">0</div>
+                                <div class="stat-label">Ventas Totales</div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="stat-value" id="total-revenue">$0</div>
+                                <div class="stat-label">Ingresos Totales</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pestaña: Gestión de Categorías -->
+            <div class="tab-content" id="categories-tab">
+                <h3>Gestión de Categorías</h3>
+                <p>Administra las categorías disponibles para tus productos.</p>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-add" onclick="openAddCategoryModal()">
+                        <i class="fas fa-plus"></i> Agregar Categoría
+                    </button>
+                </div>
+                
+                <div class="categories-list" id="categories-list">
+                    <!-- Las categorías se cargarán dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pie de página -->
+    <footer>
+        <p>Fonda Las Flores &copy; 2023 - Panel de Administración</p>
+    </footer>
+
+    <!-- Modal para agregar producto -->
+    <div id="add-product-modal" class="modal">
+        <div class="modal-content">
+            <h3>Agregar Nuevo Producto</h3>
+            <form id="add-product-form">
+                <div class="form-group">
+                    <label for="new-product-name">Nombre del Producto</label>
+                    <input type="text" id="new-product-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-product-category">Categoría</label>
+                    <select id="new-product-category" required onchange="handleCategoryChange()">
+                        <option value="">Selecciona una categoría</option>
+                        <!-- Las opciones se llenarán dinámicamente -->
+                    </select>
+                </div>
+                <div class="form-group" id="subcategory-group">
+                    <label for="new-product-subcategory">Subcategoría <span id="subcategory-required" style="color: red; display: none;">*</span></label>
+                    <select id="new-product-subcategory">
+                        <option value="">Sin subcategoría</option>
+                    </select>
+                    <small id="subcategory-help" style="color: #666; display: none;">Para Tortas/Hamburguesas la subcategoría es obligatoria</small>
+                </div>
+                <div class="form-group">
+                    <label for="new-product-price">Precio (MXN)</label>
+                    <input type="number" id="new-product-price" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-product-description">Descripción (Opcional)</label>
+                    <textarea id="new-product-description" rows="3" placeholder="Describe el platillo..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Imagen del Producto</label>
+                    <div class="image-upload-container" id="image-upload-area" onclick="document.getElementById('new-product-image').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: #ccc; margin-bottom: 1rem;"></i>
+                        <p>Haz clic para subir una imagen o arrastra y suelta</p>
+                        <small>Formatos: JPG, PNG, GIF (Máx. 2MB)</small>
+                        <img id="image-preview" class="image-preview" alt="Vista previa">
+                    </div>
+                    <input type="file" id="new-product-image" accept="image/*" style="display: none;" onchange="previewImage(this)">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeAddProductModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-save">Agregar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para editar producto -->
+    <div id="edit-product-modal" class="modal">
+        <div class="modal-content">
+            <h3>Editar Producto</h3>
+            <form id="edit-product-form">
+                <input type="hidden" id="edit-product-id">
+                <div class="form-group">
+                    <label for="edit-product-name">Nombre del Producto</label>
+                    <input type="text" id="edit-product-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-category">Categoría</label>
+                    <select id="edit-product-category" required onchange="handleEditCategoryChange()">
+                        <option value="">Selecciona una categoría</option>
+                        <!-- Las opciones se llenarán dinámicamente -->
+                    </select>
+                </div>
+                <div class="form-group" id="edit-subcategory-group">
+                    <label for="edit-product-subcategory">Subcategoría <span id="edit-subcategory-required" style="color: red; display: none;">*</span></label>
+                    <select id="edit-product-subcategory">
+                        <option value="">Sin subcategoría</option>
+                    </select>
+                    <small id="edit-subcategory-help" style="color: #666; display: none;">Para Tortas/Hamburguesas la subcategoría es obligatoria</small>
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-price">Precio (MXN)</label>
+                    <input type="number" id="edit-product-price" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-description">Descripción (Opcional)</label>
+                    <textarea id="edit-product-description" rows="3" placeholder="Describe el platillo..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Imagen del Producto</label>
+                    <div class="image-upload-container" id="edit-image-upload-area" onclick="document.getElementById('edit-product-image').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: #ccc; margin-bottom: 1rem;"></i>
+                        <p>Haz clic para subir una imagen o arrastra y suelta</p>
+                        <small>Formatos: JPG, PNG, GIF (Máx. 2MB)</small>
+                        <img id="edit-image-preview" class="image-preview" alt="Vista previa">
+                    </div>
+                    <input type="file" id="edit-product-image" accept="image/*" style="display: none;" onchange="previewEditImage(this)">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeEditProductModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-save">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para agregar/editar categoría -->
+    <div id="category-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="category-modal-title">Agregar Nueva Categoría</h3>
+            <form id="category-form">
+                <input type="hidden" id="edit-category-id">
+                <div class="form-group">
+                    <label for="category-name">Nombre de la Categoría</label>
+                    <input type="text" id="category-name" required placeholder="Ej: Tortas/Hamburguesas">
+                </div>
+                <div class="form-group">
+                    <label>Subcategorías</label>
+                    <div class="subcategories-container" id="subcategories-container">
+                        <!-- Las subcategorías se agregarán aquí dinámicamente -->
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                        <input type="text" id="new-subcategory" placeholder="Nueva subcategoría" style="flex: 1;">
+                        <button type="button" class="btn btn-add" onclick="addSubcategory()" style="padding: 0.5rem 1rem;">
+                            <i class="fas fa-plus"></i> Agregar
+                        </button>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeCategoryModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-save" id="category-save-btn">Guardar Categoría</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de productos
+        let products = [];
+        let categories = [];
+        let salesData = JSON.parse(localStorage.getItem('fondaLasFloresSales')) || {};
+
+        // Estructura mejorada para categorías con subcategorías
+        let categoriesStructure = JSON.parse(localStorage.getItem('fondaLasFloresCategories')) || [
+            {
+                id: 1,
+                name: "Moles",
+                subcategories: []
+            },
+            {
+                id: 2,
+                name: "Caldo de Pollo/Res",
+                subcategories: []
+            },
+            {
+                id: 3,
+                name: "Para Preparar", 
+                subcategories: []
+            },
+            {
+                id: 4,
+                name: "Tacos/Gorditas",
+                subcategories: []
+            },
+            {
+                id: 5,
+                name: "Tortas/Hamburguesas",
+                subcategories: ["Tortas", "Hamburguesas", "Sincronizadas", "Sándwiches", "Salchipapas"]
+            },
+            {
+                id: 6,
+                name: "Bebidas",
+                subcategories: []
+            }
+        ];
+
+        // Cargar productos desde localStorage
+        function loadProducts() {
+            const savedProducts = localStorage.getItem('fondaLasFloresProducts');
+            if (savedProducts) {
+                products = JSON.parse(savedProducts);
+                updateCategoriesList();
+                displayProducts();
+                updateQuickStats();
+                updateSalesStats();
+            } else {
+                console.error('No se pudieron cargar los productos');
+            }
+        }
+        
+        // Guardar productos en localStorage
+        function saveProducts() {
+            localStorage.setItem('fondaLasFloresProducts', JSON.stringify(products));
+            console.log('Productos guardados:', products.length);
+        }
+
+        // Guardar estructura de categorías
+        function saveCategoriesStructure() {
+            localStorage.setItem('fondaLasFloresCategories', JSON.stringify(categoriesStructure));
+            console.log('Estructura de categorías guardada');
+        }
+        
+        // Actualizar lista de categorías con la estructura mejorada
+        function updateCategoriesList() {
+            categories = categoriesStructure.map(cat => cat.name);
+            
+            // Actualizar filtro de categorías
+            const categoryFilter = document.getElementById('category-filter');
+            const categorySelect = document.getElementById('new-product-category');
+            const editCategorySelect = document.getElementById('edit-product-category');
+            
+            // Limpiar opciones excepto la primera
+            while (categoryFilter.children.length > 1) {
+                categoryFilter.removeChild(categoryFilter.lastChild);
+            }
+            while (categorySelect.children.length > 1) {
+                categorySelect.removeChild(categorySelect.lastChild);
+            }
+            while (editCategorySelect.children.length > 1) {
+                editCategorySelect.removeChild(editCategorySelect.lastChild);
+            }
+            
+            // Agregar categorías
+            categoriesStructure.forEach(category => {
+                const option1 = document.createElement('option');
+                option1.value = category.name;
+                option1.textContent = category.name;
+                categoryFilter.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = category.name;
+                option2.textContent = category.name;
+                categorySelect.appendChild(option2);
+                
+                const option3 = document.createElement('option');
+                option3.value = category.name;
+                option3.textContent = category.name;
+                editCategorySelect.appendChild(option3);
+            });
+            
+            // Actualizar lista de categorías en la pestaña de gestión
+            updateCategoriesDisplay();
+        }
+
+        // Manejar cambio de categoría en agregar producto
+        function handleCategoryChange() {
+            const categorySelect = document.getElementById('new-product-category');
+            const subcategorySelect = document.getElementById('new-product-subcategory');
+            const subcategoryRequired = document.getElementById('subcategory-required');
+            const subcategoryHelp = document.getElementById('subcategory-help');
+            const selectedCategory = categorySelect.value;
+            
+            // Limpiar subcategorías
+            subcategorySelect.innerHTML = '<option value="">Sin subcategoría</option>';
+            
+            if (selectedCategory) {
+                const category = categoriesStructure.find(cat => cat.name === selectedCategory);
+                if (category && category.subcategories && category.subcategories.length > 0) {
+                    category.subcategories.forEach(subcat => {
+                        const option = document.createElement('option');
+                        option.value = subcat;
+                        option.textContent = subcat;
+                        subcategorySelect.appendChild(option);
+                    });
+                }
+                
+                // Mostrar requerido solo para Tortas/Hamburguesas
+                if (selectedCategory === "Tortas/Hamburguesas") {
+                    subcategoryRequired.style.display = 'inline';
+                    subcategoryHelp.style.display = 'block';
+                    subcategorySelect.required = true;
+                } else {
+                    subcategoryRequired.style.display = 'none';
+                    subcategoryHelp.style.display = 'none';
+                    subcategorySelect.required = false;
+                }
+            }
+        }
+
+        // Manejar cambio de categoría en editar producto
+        function handleEditCategoryChange() {
+            const categorySelect = document.getElementById('edit-product-category');
+            const subcategorySelect = document.getElementById('edit-product-subcategory');
+            const subcategoryRequired = document.getElementById('edit-subcategory-required');
+            const subcategoryHelp = document.getElementById('edit-subcategory-help');
+            const selectedCategory = categorySelect.value;
+            
+            // Limpiar subcategorías
+            subcategorySelect.innerHTML = '<option value="">Sin subcategoría</option>';
+            
+            if (selectedCategory) {
+                const category = categoriesStructure.find(cat => cat.name === selectedCategory);
+                if (category && category.subcategories && category.subcategories.length > 0) {
+                    category.subcategories.forEach(subcat => {
+                        const option = document.createElement('option');
+                        option.value = subcat;
+                        option.textContent = subcat;
+                        subcategorySelect.appendChild(option);
+                    });
+                }
+                
+                // Mostrar requerido solo para Tortas/Hamburguesas
+                if (selectedCategory === "Tortas/Hamburguesas") {
+                    subcategoryRequired.style.display = 'inline';
+                    subcategoryHelp.style.display = 'block';
+                    subcategorySelect.required = true;
+                } else {
+                    subcategoryRequired.style.display = 'none';
+                    subcategoryHelp.style.display = 'none';
+                    subcategorySelect.required = false;
+                }
+            }
+        }
+        
+        // Mostrar productos con imagen y subcategoría
+        function displayProducts(filteredProducts = null) {
+            const productsList = document.getElementById('products-list');
+            const productsToDisplay = filteredProducts || products;
+            
+            if (productsToDisplay.length === 0) {
+                productsList.innerHTML = '<p class="message">No se encontraron productos.</p>';
+                return;
+            }
+            
+            productsList.innerHTML = '';
+            
+            productsToDisplay.forEach(product => {
+                const productItem = document.createElement('div');
+                productItem.className = 'product-item';
+                
+                // Mostrar imagen si existe
+                const imageHtml = product.image ? 
+                    `<img src="${product.image}" class="product-image-preview" alt="${product.name}">` : 
+                    `<div class="product-image-preview" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-utensils" style="color: #ccc;"></i>
+                    </div>`;
+                
+                // Mostrar subcategoría si existe
+                const subcategoryHtml = product.subcategory ? 
+                    `<div class="subcategory-tag">${product.subcategory}</div>` : '';
+                
+                productItem.innerHTML = `
+                    <div style="display: flex; align-items: center; flex: 1;">
+                        ${imageHtml}
+                        <div class="product-info">
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-category">${product.category}</div>
+                            ${subcategoryHtml}
+                            ${product.description ? `<div style="color: #666; font-size: 0.8rem; margin-top: 0.3rem;">${product.description}</div>` : ''}
+                        </div>
+                    </div>
+                    <div class="product-price">$${product.price.toFixed(2)}</div>
+                    <div class="product-actions">
+                        <button class="btn btn-edit" data-id="${product.id}">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="btn btn-delete" data-id="${product.id}" onclick="confirmDeleteProduct(${product.id})">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
+                    </div>
+                `;
+                productsList.appendChild(productItem);
+            });
+            
+            // Agregar event listeners a los botones de editar
+            document.querySelectorAll('.btn-edit').forEach(btn => {
+                btn.addEventListener('click', () => editProduct(parseInt(btn.getAttribute('data-id'))));
+            });
+        }
+        
+        // Confirmar eliminación de producto
+        function confirmDeleteProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            if (confirm(`¿Estás seguro de que deseas eliminar permanentemente "${product.name}"? Esta acción no se puede deshacer.`)) {
+                deleteProduct(id);
+            }
+        }
+        
+        // Eliminar producto permanentemente
+        function deleteProduct(id) {
+            const productIndex = products.findIndex(p => p.id === id);
+            if (productIndex !== -1) {
+                const productName = products[productIndex].name;
+                products.splice(productIndex, 1);
+                saveProducts();
+                displayProducts();
+                updateQuickStats();
+                updateSalesStats();
+                showMessage(`Producto "${productName}" eliminado permanentemente`, 'success');
+            }
+        }
+        
+        // Abrir modal para agregar producto
+        function openAddProductModal() {
+            document.getElementById('add-product-modal').style.display = 'flex';
+            // Limpiar vista previa de imagen
+            document.getElementById('image-preview').style.display = 'none';
+            document.getElementById('image-preview').src = '';
+            // Resetear subcategorías
+            handleCategoryChange();
+        }
+        
+        // Cerrar modal para agregar producto
+        function closeAddProductModal() {
+            document.getElementById('add-product-modal').style.display = 'none';
+            document.getElementById('add-product-form').reset();
+            // Limpiar vista previa de imagen
+            document.getElementById('image-preview').style.display = 'none';
+            document.getElementById('image-preview').src = '';
+        }
+        
+        // Abrir modal para editar producto
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            document.getElementById('edit-product-id').value = product.id;
+            document.getElementById('edit-product-name').value = product.name;
+            document.getElementById('edit-product-category').value = product.category;
+            document.getElementById('edit-product-price').value = product.price;
+            document.getElementById('edit-product-description').value = product.description || '';
+            
+            // Establecer subcategoría
+            setTimeout(() => {
+                handleEditCategoryChange();
+                if (product.subcategory) {
+                    document.getElementById('edit-product-subcategory').value = product.subcategory;
+                }
+            }, 100);
+            
+            // Mostrar imagen existente si hay
+            const editImagePreview = document.getElementById('edit-image-preview');
+            if (product.image) {
+                editImagePreview.src = product.image;
+                editImagePreview.style.display = 'block';
+            } else {
+                editImagePreview.style.display = 'none';
+            }
+            
+            document.getElementById('edit-product-modal').style.display = 'flex';
+        }
+        
+        // Cerrar modal para editar producto
+        function closeEditProductModal() {
+            document.getElementById('edit-product-modal').style.display = 'none';
+            document.getElementById('edit-product-form').reset();
+            // Limpiar vista previa de imagen
+            document.getElementById('edit-image-preview').style.display = 'none';
+            document.getElementById('edit-image-preview').src = '';
+        }
+
+        // Vista previa de imagen al subir
+        function previewImage(input) {
+            const preview = document.getElementById('image-preview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Vista previa de imagen en edición
+        function previewEditImage(input) {
+            const preview = document.getElementById('edit-image-preview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        // Convertir imagen a Base64
+        function imageToBase64(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                callback(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        // Agregar nuevo producto
+        document.getElementById('add-product-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('new-product-name').value.trim();
+            const category = document.getElementById('new-product-category').value;
+            const subcategory = document.getElementById('new-product-subcategory').value;
+            const price = parseFloat(document.getElementById('new-product-price').value);
+            const description = document.getElementById('new-product-description').value.trim();
+            const imageFile = document.getElementById('new-product-image').files[0];
+            
+            if (!name || !category || isNaN(price) || price < 0) {
+                showMessage('Por favor, completa todos los campos correctamente', 'error');
+                return;
+            }
+            
+            // Validar subcategoría para Tortas/Hamburguesas
+            if (category === "Tortas/Hamburguesas" && !subcategory) {
+                showMessage('Para Tortas/Hamburguesas la subcategoría es obligatoria', 'error');
+                return;
+            }
+            
+            // Generar nuevo ID
+            const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+            
+            // Procesar imagen si se subió
+            if (imageFile) {
+                imageToBase64(imageFile, function(base64Image) {
+                    addProductToDatabase(newId, name, category, subcategory, price, description, base64Image);
+                });
+            } else {
+                addProductToDatabase(newId, name, category, subcategory, price, description, null);
+            }
+        });
+
+        // Función auxiliar para agregar producto a la base de datos
+        function addProductToDatabase(id, name, category, subcategory, price, description, image) {
+            // Agregar producto
+            products.push({
+                id: id,
+                name: name,
+                category: category,
+                subcategory: subcategory || null,
+                price: price,
+                description: description,
+                image: image
+            });
+            
+            saveProducts();
+            displayProducts();
+            closeAddProductModal();
+            updateQuickStats();
+            updateSalesStats();
+            showMessage(`Producto "${name}" agregado correctamente`, 'success');
+        }
+        
+        // Editar producto existente
+        document.getElementById('edit-product-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const id = parseInt(document.getElementById('edit-product-id').value);
+            const name = document.getElementById('edit-product-name').value.trim();
+            const category = document.getElementById('edit-product-category').value;
+            const subcategory = document.getElementById('edit-product-subcategory').value;
+            const price = parseFloat(document.getElementById('edit-product-price').value);
+            const description = document.getElementById('edit-product-description').value.trim();
+            const imageFile = document.getElementById('edit-product-image').files[0];
+            
+            if (!name || !category || isNaN(price) || price < 0) {
+                showMessage('Por favor, completa todos los campos correctamente', 'error');
+                return;
+            }
+            
+            // Validar subcategoría para Tortas/Hamburguesas
+            if (category === "Tortas/Hamburguesas" && !subcategory) {
+                showMessage('Para Tortas/Hamburguesas la subcategoría es obligatoria', 'error');
+                return;
+            }
+            
+            const productIndex = products.findIndex(p => p.id === id);
+            if (productIndex !== -1) {
+                const oldName = products[productIndex].name;
+                products[productIndex].name = name;
+                products[productIndex].category = category;
+                products[productIndex].subcategory = subcategory || null;
+                products[productIndex].price = price;
+                products[productIndex].description = description;
+                
+                // Actualizar imagen si se subió una nueva
+                if (imageFile) {
+                    imageToBase64(imageFile, function(base64Image) {
+                        products[productIndex].image = base64Image;
+                        finishProductEdit(oldName);
+                    });
+                } else {
+                    finishProductEdit(oldName);
+                }
+            }
+        });
+
+        // Función auxiliar para terminar la edición del producto
+        function finishProductEdit(oldName) {
+            saveProducts();
+            displayProducts();
+            closeEditProductModal();
+            updateQuickStats();
+            updateSalesStats();
+            showMessage(`Producto "${oldName}" actualizado correctamente`, 'success');
+        }
+        
+        // Actualizar estadísticas rápidas
+        function updateQuickStats() {
+            document.getElementById('quick-total').textContent = products.length;
+            document.getElementById('quick-categories').textContent = categories.length;
+            
+            const avgPrice = products.length > 0 ? 
+                products.reduce((sum, p) => sum + p.price, 0) / products.length : 0;
+            document.getElementById('quick-avg').textContent = `$${avgPrice.toFixed(2)}`;
+            
+            // Calcular ventas totales
+            const totalSales = Object.values(salesData).reduce((sum, count) => sum + count, 0);
+            document.getElementById('quick-sales').textContent = totalSales;
+        }
+        
+        // Actualizar estadísticas de ventas
+        function updateSalesStats() {
+            // Productos más vendidos
+            const topProductsList = document.getElementById('top-products');
+            topProductsList.innerHTML = '';
+            
+            // Obtener productos ordenados por ventas (descendente)
+            const sortedProducts = [...products].sort((a, b) => {
+                const salesA = salesData[a.id] || 0;
+                const salesB = salesData[b.id] || 0;
+                return salesB - salesA;
+            });
+            
+            // Mostrar top 5 productos más vendidos
+            const topProducts = sortedProducts.slice(0, 5);
+            topProducts.forEach(product => {
+                const salesCount = salesData[product.id] || 0;
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span class="product-name">${product.name}</span>
+                    <span class="product-count">${salesCount}</span>
+                `;
+                topProductsList.appendChild(li);
+            });
+            
+            // Productos menos vendidos
+            const bottomProductsList = document.getElementById('bottom-products');
+            bottomProductsList.innerHTML = '';
+            
+            // Mostrar top 5 productos menos vendidos
+            const bottomProducts = sortedProducts.slice(-5).reverse();
+            bottomProducts.forEach(product => {
+                const salesCount = salesData[product.id] || 0;
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span class="product-name">${product.name}</span>
+                    <span class="product-count">${salesCount}</span>
+                `;
+                bottomProductsList.appendChild(li);
+            });
+            
+            // Categorías más populares
+            const topCategoriesList = document.getElementById('top-categories');
+            topCategoriesList.innerHTML = '';
+            
+            // Calcular ventas por categoría
+            const categorySales = {};
+            products.forEach(product => {
+                const salesCount = salesData[product.id] || 0;
+                if (!categorySales[product.category]) {
+                    categorySales[product.category] = 0;
+                }
+                categorySales[product.category] += salesCount;
+            });
+            
+            // Ordenar categorías por ventas
+            const sortedCategories = Object.keys(categorySales).sort((a, b) => categorySales[b] - categorySales[a]);
+            
+            // Mostrar top 5 categorías
+            sortedCategories.slice(0, 5).forEach(category => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span class="product-name">${category}</span>
+                    <span class="product-count">${categorySales[category]}</span>
+                `;
+                topCategoriesList.appendChild(li);
+            });
+            
+            // Resumen de ventas
+            const totalSales = Object.values(salesData).reduce((sum, count) => sum + count, 0);
+            document.getElementById('total-sales').textContent = totalSales;
+            
+            // Calcular ingresos totales
+            let totalRevenue = 0;
+            products.forEach(product => {
+                const salesCount = salesData[product.id] || 0;
+                totalRevenue += product.price * salesCount;
+            });
+            document.getElementById('total-revenue').textContent = `$${totalRevenue.toFixed(2)}`;
+        }
+        
+        // Filtrar productos
+        function filterProducts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const categoryFilter = document.getElementById('category-filter').value;
+            
+            let filteredProducts = products;
+            
+            // Filtrar por término de búsqueda
+            if (searchTerm) {
+                filteredProducts = filteredProducts.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm) || 
+                    product.category.toLowerCase().includes(searchTerm) ||
+                    (product.subcategory && product.subcategory.toLowerCase().includes(searchTerm)) ||
+                    (product.description && product.description.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            // Filtrar por categoría
+            if (categoryFilter) {
+                filteredProducts = filteredProducts.filter(product => 
+                    product.category === categoryFilter
+                );
+            }
+            
+            displayProducts(filteredProducts);
+        }
+        
+        // Ordenar productos
+        function sortProducts() {
+            const sortBy = document.getElementById('sort-by').value;
+            
+            let sortedProducts = [...products];
+            
+            switch(sortBy) {
+                case 'name':
+                    sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'price':
+                    sortedProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'category':
+                    sortedProducts.sort((a, b) => a.category.localeCompare(b.category));
+                    break;
+            }
+            
+            displayProducts(sortedProducts);
+        }
+        
+        // Actualizar visualización de categorías con subcategorías
+        function updateCategoriesDisplay() {
+            const categoriesList = document.getElementById('categories-list');
+            categoriesList.innerHTML = '';
+            
+            if (categoriesStructure.length === 0) {
+                categoriesList.innerHTML = '<p>No hay categorías disponibles</p>';
+                return;
+            }
+            
+            categoriesStructure.forEach(category => {
+                const categoryTag = document.createElement('div');
+                categoryTag.className = 'category-tag';
+                
+                // Mostrar subcategorías
+                const subcategoriesHtml = category.subcategories && category.subcategories.length > 0 
+                    ? category.subcategories.map(subcat => 
+                        `<span class="subcategory-tag" style="margin: 2px; font-size: 0.7rem;">${subcat}</span>`
+                    ).join('')
+                    : '<span style="color: #999; font-size: 0.8rem;">Sin subcategorías</span>';
+                
+                categoryTag.innerHTML = `
+                    <div class="category-name">${category.name}</div>
+                    <div style="margin: 0.5rem 0;">
+                        ${subcategoriesHtml}
+                    </div>
+                    <div class="category-count">
+                        ${products.filter(p => p.category === category.name).length} productos
+                    </div>
+                    <div style="margin-top: 0.5rem;">
+                        <button class="btn btn-edit" onclick="editCategory(${category.id})" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="btn btn-delete" onclick="confirmDeleteCategory(${category.id})" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
+                    </div>
+                `;
+                categoriesList.appendChild(categoryTag);
+            });
+        }
+
+        // Abrir modal para agregar categoría
+        function openAddCategoryModal() {
+            document.getElementById('category-modal-title').textContent = 'Agregar Nueva Categoría';
+            document.getElementById('category-form').reset();
+            document.getElementById('edit-category-id').value = '';
+            document.getElementById('subcategories-container').innerHTML = '';
+            document.getElementById('category-modal').style.display = 'flex';
+        }
+
+        // Cerrar modal de categoría
+        function closeCategoryModal() {
+            document.getElementById('category-modal').style.display = 'none';
+        }
+
+        // Agregar subcategoría
+        function addSubcategory() {
+            const newSubcategoryInput = document.getElementById('new-subcategory');
+            const subcategoryName = newSubcategoryInput.value.trim();
+            
+            if (!subcategoryName) {
+                showMessage('Por favor ingresa un nombre para la subcategoría', 'error');
+                return;
+            }
+            
+            const subcategoriesContainer = document.getElementById('subcategories-container');
+            const subcategoryItem = document.createElement('div');
+            subcategoryItem.className = 'subcategory-item';
+            subcategoryItem.innerHTML = `
+                <span>${subcategoryName}</span>
+                <button type="button" class="btn btn-delete" onclick="this.parentElement.remove()" style="padding: 0.2rem 0.5rem; font-size: 0.7rem;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            subcategoriesContainer.appendChild(subcategoryItem);
+            
+            newSubcategoryInput.value = '';
+        }
+
+        // Editar categoría existente
+        function editCategory(categoryId) {
+            const category = categoriesStructure.find(cat => cat.id === categoryId);
+            if (!category) return;
+            
+            document.getElementById('category-modal-title').textContent = 'Editar Categoría';
+            document.getElementById('edit-category-id').value = category.id;
+            document.getElementById('category-name').value = category.name;
+            
+            // Cargar subcategorías existentes
+            const subcategoriesContainer = document.getElementById('subcategories-container');
+            subcategoriesContainer.innerHTML = '';
+            
+            if (category.subcategories && category.subcategories.length > 0) {
+                category.subcategories.forEach(subcat => {
+                    const subcategoryItem = document.createElement('div');
+                    subcategoryItem.className = 'subcategory-item';
+                    subcategoryItem.innerHTML = `
+                        <span>${subcat}</span>
+                        <button type="button" class="btn btn-delete" onclick="this.parentElement.remove()" style="padding: 0.2rem 0.5rem; font-size: 0.7rem;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    subcategoriesContainer.appendChild(subcategoryItem);
+                });
+            }
+            
+            document.getElementById('category-modal').style.display = 'flex';
+        }
+
+        // Confirmar eliminación de categoría
+        function confirmDeleteCategory(categoryId) {
+            const category = categoriesStructure.find(cat => cat.id === categoryId);
+            if (!category) return;
+            
+            // Verificar si hay productos en esta categoría
+            const productsInCategory = products.filter(p => p.category === category.name);
+            if (productsInCategory.length > 0) {
+                showMessage(`No puedes eliminar la categoría "${category.name}" porque tiene ${productsInCategory.length} productos asignados. Primero mueve o elimina esos productos.`, 'error');
+                return;
+            }
+            
+            if (confirm(`¿Estás seguro de que deseas eliminar la categoría "${category.name}"?`)) {
+                deleteCategory(categoryId);
+            }
+        }
+
+        // Eliminar categoría
+        function deleteCategory(categoryId) {
+            const categoryIndex = categoriesStructure.findIndex(cat => cat.id === categoryId);
+            if (categoryIndex !== -1) {
+                const categoryName = categoriesStructure[categoryIndex].name;
+                categoriesStructure.splice(categoryIndex, 1);
+                saveCategoriesStructure();
+                updateCategoriesList();
+                showMessage(`Categoría "${categoryName}" eliminada correctamente`, 'success');
+            }
+        }
+
+        // Guardar categoría (agregar o editar)
+        document.getElementById('category-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const categoryId = document.getElementById('edit-category-id').value;
+            const categoryName = document.getElementById('category-name').value.trim();
+            const subcategoryItems = document.querySelectorAll('#subcategories-container .subcategory-item span');
+            
+            if (!categoryName) {
+                showMessage('Por favor ingresa un nombre para la categoría', 'error');
+                return;
+            }
+            
+            // Obtener subcategorías
+            const subcategories = Array.from(subcategoryItems).map(item => item.textContent);
+            
+            if (categoryId) {
+                // Editar categoría existente
+                const categoryIndex = categoriesStructure.findIndex(cat => cat.id === parseInt(categoryId));
+                if (categoryIndex !== -1) {
+                    const oldCategoryName = categoriesStructure[categoryIndex].name;
+                    
+                    // Actualizar productos si cambió el nombre de la categoría
+                    if (oldCategoryName !== categoryName) {
+                        products.forEach(product => {
+                            if (product.category === oldCategoryName) {
+                                product.category = categoryName;
+                            }
+                        });
+                        saveProducts();
+                    }
+                    
+                    categoriesStructure[categoryIndex].name = categoryName;
+                    categoriesStructure[categoryIndex].subcategories = subcategories;
+                    
+                    saveCategoriesStructure();
+                    updateCategoriesList();
+                    closeCategoryModal();
+                    showMessage(`Categoría "${categoryName}" actualizada correctamente`, 'success');
+                }
+            } else {
+                // Agregar nueva categoría
+                const newId = categoriesStructure.length > 0 ? Math.max(...categoriesStructure.map(cat => cat.id)) + 1 : 1;
+                
+                categoriesStructure.push({
+                    id: newId,
+                    name: categoryName,
+                    subcategories: subcategories
+                });
+                
+                saveCategoriesStructure();
+                updateCategoriesList();
+                closeCategoryModal();
+                showMessage(`Categoría "${categoryName}" agregada correctamente`, 'success');
+            }
+        });
+        
+        // Mostrar mensajes
+        function showMessage(message, type = 'success') {
+            const messageArea = document.getElementById('message-area');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = message;
+            
+            messageArea.innerHTML = '';
+            messageArea.appendChild(messageDiv);
+            
+            // Auto-ocultar después de 5 segundos
+            setTimeout(() => {
+                messageDiv.style.opacity = '0';
+                setTimeout(() => {
+                    if (messageArea.contains(messageDiv)) {
+                        messageArea.removeChild(messageDiv);
+                    }
+                }, 300);
+            }, 5000);
+        }
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Guardar estructura inicial de categorías si no existe
+            if (!localStorage.getItem('fondaLasFloresCategories')) {
+                saveCategoriesStructure();
+            }
+            
+            loadProducts();
+            
+            // Event listeners
+            document.getElementById('search-input').addEventListener('input', filterProducts);
+            document.getElementById('category-filter').addEventListener('change', filterProducts);
+            
+            // Configurar pestañas
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remover clase active de todas las pestañas
+                    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Agregar clase active a la pestaña seleccionada
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                    
+                    // Actualizar estadísticas si se selecciona la pestaña de estadísticas
+                    if (tabId === 'stats') {
+                        updateSalesStats();
+                    }
+                });
+            });
+            
+            // Cerrar modales al hacer clic fuera
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Configurar drag and drop para imágenes
+            const imageUploadArea = document.getElementById('image-upload-area');
+            const editImageUploadArea = document.getElementById('edit-image-upload-area');
+            
+            [imageUploadArea, editImageUploadArea].forEach(area => {
+                if (area) {
+                    area.addEventListener('dragover', function(e) {
+                        e.preventDefault();
+                        this.classList.add('dragover');
+                    });
+                    
+                    area.addEventListener('dragleave', function() {
+                        this.classList.remove('dragover');
+                    });
+                    
+                    area.addEventListener('drop', function(e) {
+                        e.preventDefault();
+                        this.classList.remove('dragover');
+                        const files = e.dataTransfer.files;
+                        if (files.length > 0) {
+                            const fileInput = this.id === 'image-upload-area' ? 
+                                document.getElementById('new-product-image') : 
+                                document.getElementById('edit-product-image');
+                            fileInput.files = files;
+                            
+                            if (this.id === 'image-upload-area') {
+                                previewImage(fileInput);
+                            } else {
+                                previewEditImage(fileInput);
+                            }
+                        }
+                    });
+                }
+            });
+            
+            // Verificar cambios cada 2 segundos
+            setInterval(() => {
+                const currentCount = products.length;
+                const savedProducts = localStorage.getItem('fondaLasFloresProducts');
+                if (savedProducts) {
+                    const newCount = JSON.parse(savedProducts).length;
+                    if (newCount !== currentCount) {
+                        loadProducts();
+                    }
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

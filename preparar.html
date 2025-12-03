@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonda Las Flores - Para Preparar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIABLES CSS ===== */
+        :root {
+            --primary-color: #16a085;
+            --secondary-color: #f1c40f;
+            --accent-color: #e74c3c;
+            --light-color: #f9f9f9;
+            --dark-color: #333;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* ===== ESTILOS GENERALES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #e8f8f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        /* ===== ENCABEZADO ===== */
+        header {
+            background: linear-gradient(to right, var(--primary-color), #1abc9c);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-right: 1rem;
+        }
+        
+        .restaurant-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .tagline {
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-info {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* ===== BOTÓN DE REGRESO ===== */
+        .back-button {
+            display: inline-block;
+            margin: 1rem;
+            padding: 0.5rem 1rem;
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background-color: #e6c257;
+            transform: translateY(-2px);
+        }
+        
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        /* ===== TÍTULO DE SECCIÓN ===== */
+        .section-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        /* ===== GRID DE ITEMS DEL MENÚ ===== */
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        /* ===== ITEMS INDIVIDUALES ===== */
+        .menu-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .item-image {
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-item:hover .item-image img {
+            transform: scale(1.05);
+        }
+        
+        .item-info {
+            padding: 1.5rem;
+        }
+        
+        .item-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .item-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .item-price {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .add-to-cart {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #138d75;
+        }
+        
+        /* ===== BOTÓN FLOTANTE DEL CARRITO ===== */
+        .cart-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 101;
+        }
+
+        .cart-button {
+            background: var(--primary-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .cart-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* ===== MODAL CARRITO - ESTILO MEJORADO ===== */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .close-cart {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .cart-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .cart-items { 
+            margin: 1.5rem 0; 
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: var(--dark-color);
+        }
+
+        .cart-item-category {
+            font-size: 0.85rem;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: #f0f0f0;
+            color: var(--dark-color);
+            border: 1px solid #ddd;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .quantity-value {
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        .cart-total {
+            font-weight: bold;
+            text-align: right;
+            margin: 1.5rem 0;
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            border-top: 2px solid #eee;
+            padding-top: 1rem;
+        }
+
+        .checkout-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+        }
+
+        .checkout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            color: #666;
+            padding: 3rem;
+            font-style: italic;
+        }
+
+        .pedido-separator {
+            border-top: 2px dashed #ccc;
+            margin: 1.5rem 0;
+            padding: 0.5rem 0;
+            font-style: italic;
+            color: #666;
+            text-align: center;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        /* ===== MODAL CHECKOUT ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .close-checkout {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .modal-content form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            padding: 0.7rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .modal-content button {
+            background: var(--accent-color);
+            color: #fff;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        @keyframes fadeIn {
+            from {opacity:0; transform:scale(0.95);}
+            to {opacity:1; transform:scale(1);}
+        }
+
+        /* ===== NOTIFICACIONES ===== */
+        .custom-notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: #27ae60;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 10000;
+            font-weight: bold;
+            max-width: 300px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .custom-notification.error {
+            background-color: #e74c3c;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ===== PIE DE PÁGINA ===== */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .menu-items {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+            
+            .cart-container {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== ENCABEZADO ===== -->
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-utensils logo"></i>
+            <div>
+                <h1 class="restaurant-name">Fonda Las Flores</h1>
+                <p class="tagline">Platillos para Preparar</p>
+            </div>
+        </div>
+        <div class="contact-info">
+            <p>Mariano Matamoros #2, Centro, Jalpan de Serra, Qro. | Tel: (441) 1157720</p>
+        </div>
+    </header>
+    
+    <!-- ===== BOTÓN DE REGRESO ===== -->
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Volver al Inicio
+    </a>
+    
+    <!-- ===== CONTENEDOR PRINCIPAL ===== -->
+    <div class="container">
+        <h2 class="section-title">Platillos para Preparar</h2>
+        
+        <!-- ===== GRID DE PLATILLOS ===== -->
+        <div class="menu-items" id="preparar-container">
+            <!-- Los productos se cargarán aquí dinámicamente -->
+        </div>
+    </div>
+    
+    <!-- ===== BOTÓN FLOTANTE CARRITO ===== -->
+    <div class="cart-container">
+        <div class="cart-button" onclick="openCartModal()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </div>
+
+    <!-- ===== MODAL CARRITO ===== -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-cart" onclick="closeCartModal()">&times;</span>
+            <h2>Tu Carrito de Compra</h2>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-total" id="cartTotal">Total: $0.00 MXN</div>
+            <button class="checkout-btn" onclick="checkout()">Realizar Pedido</button>
+        </div>
+    </div>
+
+    <!-- ===== MODAL DATOS DEL CLIENTE ===== -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-checkout" onclick="closeCheckoutModal()">&times;</span>
+            <h2>Datos del Pedido</h2>
+            <form id="checkout-form">
+                <label for="user-name">Nombre:</label>
+                <input type="text" id="user-name" required>
+
+                <label for="user-address">Dirección de entrega:</label>
+                <input type="text" id="user-address" required>
+
+                <label for="user-phone">Teléfono:</label>
+                <input type="tel" id="user-phone" required>
+
+                <label for="user-payment">Forma de pago:</label>
+                <select id="user-payment" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Transferencia">Transferencia</option>
+                </select>
+
+                <button type="button" onclick="processOrder()">Hacer Pedido</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== PIE DE PÁGINA ===== -->
+    <footer>
+        <div class="footer-content">
+            <p id="current-year">© 2023 Fonda Las Flores - Todos los derechos reservados</p>
+            <div class="social-links">
+                <p>Horario: Lunes a Domingo 8:00 AM - 5:00 PM</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== VARIABLES GLOBALES =====
+        let cart = JSON.parse(localStorage.getItem('fondaLasFloresCart')) || [];
+
+        // ===== FUNCIÓN PARA OBTENER PRODUCTOS =====
+        function getProducts() {
+            return JSON.parse(localStorage.getItem('fondaLasFloresProducts')) || [];
+        }
+
+        // ===== SISTEMA DE IMÁGENES MEJORADO (COMO TACOS-GORDITAS.HTML) =====
+        function obtenerImagenParaProducto(nombreProducto) {
+            const productName = nombreProducto.toLowerCase();
+            
+            // ASIGNAR IMÁGENES LOCALES DIRECTAMENTE - Sistema mejorado
+            if (productName.includes('milanesa de pollo')) return "milaneza_pollo.webp";
+            if (productName.includes('milanesa de res')) return "milanesa_res.jpg";
+            if (productName.includes('huevos a la mexicana')) return "huevos_mexicana.webp";
+            if (productName.includes('huevos con salchicha')) return "huevo_salchicha.PNG";
+            if (productName.includes('huevos con jamón')) return "huevo_jamon.jpg";
+            if (productName.includes('huevos con tocino')) return "huevo_tocino.PNG";
+            if (productName.includes('huevos estrellados')) return "huevo_estrellado.jpg";
+            if (productName.includes('huevos con chorizo')) return "huevo_chorizo.webp";
+            if (productName.includes('huevos revueltos')) return "huevo_revuelto.jpg";
+            if (productName.includes('filete de pescado empanizado')) return "filete_pescado.jpg";
+            if (productName.includes('bistec de res encebollado')) return "bistec.jpg";
+            
+            // Para otros productos - nombres exactos como en tu array
+            if (productName.includes('milanesa de pollo') || productName === 'milanesa de pollo') return "milaneza_pollo.webp";
+            if (productName.includes('milanesa de res') || productName === 'milanesa de res') return "milanesa_res.jpg";
+            if (productName.includes('huevos a la mexicana') || productName === 'huevos a la mexicana') return "huevos_mexicana.webp";
+            if (productName.includes('huevos con salchicha') || productName === 'huevos con salchicha') return "huevo_salchicha.PNG";
+            if (productName.includes('huevos con jamón') || productName === 'huevos con jamón') return "huevo_jamon.jpg";
+            if (productName.includes('huevos con tocino') || productName === 'huevos con tocino') return "huevo_tocino.PNG";
+            if (productName.includes('huevos estrellados') || productName === 'huevos estrellados') return "huevo_estrellado.jpg";
+            if (productName.includes('huevos con chorizo') || productName === 'huevos con chorizo') return "huevo_chorizo.webp";
+            if (productName.includes('huevos revueltos') || productName === 'huevos revueltos') return "huevo_revuelto.jpg";
+            if (productName.includes('filete de pescado empanizado') || productName === 'filete de pescado empanizado') return "filete_pescado.jpg";
+            if (productName.includes('bistec de res encebollado') || productName === 'bistec de res encebollado') return "bistec.jpg";
+            
+            // Default
+            return "platillo_generico.jpg";
+        }
+
+        // ===== CARGAR PRODUCTOS DINÁMICAMENTE =====
+        function loadPrepararProducts() {
+            const products = getProducts();
+            const prepararContainer = document.getElementById('preparar-container');
+            
+            if (!prepararContainer) return;
+            
+            // Filtrar productos de la categoría "Para Preparar"
+            const prepararProducts = products.filter(product => {
+                const category = (product.category || '').toLowerCase();
+                const subcategory = (product.subcategory || '').toLowerCase();
+                
+                return category === 'para preparar' || 
+                       category.includes('para preparar') ||
+                       category === 'preparar' ||
+                       subcategory === 'para preparar' ||
+                       subcategory.includes('para preparar');
+            });
+            
+            console.log('🔍 Buscando platillos para preparar...', {
+                totalProducts: products.length,
+                prepararEncontrados: prepararProducts.length
+            });
+            
+            // Mostrar productos
+            if (prepararProducts.length > 0) {
+                mostrarProductosDinamicos(prepararProducts);
+            } else {
+                mostrarProductosEstaticos();
+            }
+        }
+
+        // ===== MOSTRAR PRODUCTOS DINÁMICOS =====
+        function mostrarProductosDinamicos(productos) {
+            const prepararContainer = document.getElementById('preparar-container');
+            prepararContainer.innerHTML = '';
+            
+            productos.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'menu-item';
+                
+                // USAR EL MISMO SISTEMA QUE TACOS-GORDITAS
+                let imageSrc = obtenerImagenParaProducto(product.name);
+                let description = product.description || "Delicioso platillo preparado al momento con ingredientes frescos.";
+                
+                // Si el admin tiene imagen, usar esa
+                if (product.image && product.image.trim() !== '') {
+                    imageSrc = product.image;
+                }
+                
+                // Manejar nombres especiales para las imágenes
+                const productName = product.name;
+                let imgName = '';
+                
+                // Mapeo de nombres a imágenes específicas (manteniendo tus nombres)
+                switch(productName) {
+                    case 'Milanesa de Pollo':
+                        imgName = 'milaneza_pollo.webp';
+                        break;
+                    case 'Milanesa de Res':
+                        imgName = 'milanesa_res.jpg';
+                        break;
+                    case 'Huevos a la Mexicana':
+                        imgName = 'huevos_mexicana.webp';
+                        break;
+                    case 'Huevos con Salchicha':
+                        imgName = 'huevo_salchicha.PNG';
+                        break;
+                    case 'Huevos con Jamón':
+                        imgName = 'huevo_jamon.jpg';
+                        break;
+                    case 'Huevos con Tocino':
+                        imgName = 'huevo_tocino.PNG';
+                        break;
+                    case 'Huevos Estrellados':
+                        imgName = 'huevo_estrellado.jpg';
+                        break;
+                    case 'Huevos con Chorizo':
+                        imgName = 'huevo_chorizo.webp';
+                        break;
+                    case 'Huevos Revueltos':
+                        imgName = 'huevos_revueltos.jpg';
+                        break;
+                    case 'Filete de Pescado Empanizado':
+                        imgName = 'filete_pescado.jpg';
+                        break;
+                    case 'Bistec de Res Encebollado':
+                        imgName = 'bistec.jpg';
+                        break;
+                    default:
+                        imgName = imageSrc;
+                }
+                
+                productElement.innerHTML = `
+                    <div class="item-image">
+                        <img src="${imgName}" alt="${product.name}" 
+                             onerror="this.onerror=null; this.src='platillo_generico.jpg';">
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">${product.name}</h3>
+                        <p class="item-description">${description}</p>
+                        <p class="item-price">$${product.price.toFixed(2)} MXN</p>
+                        <button class="add-to-cart" onclick="addToCart('${product.name.replace(/'/g, "\\'")}', ${product.price}, '${product.category.replace(/'/g, "\\'")}')">
+                            Agregar al Carrito
+                        </button>
+                    </div>
+                `;
+                prepararContainer.appendChild(productElement);
+            });
+        }
+
+        // ===== MOSTRAR PRODUCTOS ESTÁTICOS =====
+        function mostrarProductosEstaticos() {
+            const prepararContainer = document.getElementById('preparar-container');
+            
+            const productosEstaticos = [
+                {
+                    id: 6,
+                    name: "Milanesa de Pollo",
+                    price: 95,
+                    description: "Pechuga de pollo empanizada, crujiente por fuera y jugosa por dentro. Acompañada de ensalada y papas.",
+                    category: "Para Preparar",
+                    imagen: "milaneza_pollo.webp"
+                },
+                {
+                    id: 7,
+                    name: "Milanesa de Res",
+                    price: 110,
+                    description: "Filete de res empanizado, dorado perfectamente. Servido con arroz, ensalada y frijoles.",
+                    category: "Para Preparar",
+                    imagen: "milanesa_res.jpg"
+                },
+                {
+                    id: 8,
+                    name: "Huevos a la Mexicana",
+                    price: 70,
+                    description: "Huevos revueltos con jitomate, cebolla y chile verde. Acompañados de frijoles y tortillas.",
+                    category: "Para Preparar",
+                    imagen: "huevos_mexicana.webp"
+                },
+                {
+                    id: 9,
+                    name: "Huevos con Salchicha",
+                    price: 75,
+                    description: "Huevos revueltos con salchicha picada, acompañados de frijoles y tortillas calientes.",
+                    category: "Para Preparar",
+                    imagen: "huevo_salchicha.PNG"
+                },
+                {
+                    id: 10,
+                    name: "Huevos con Jamón",
+                    price: 75,
+                    description: "Huevos revueltos con jamón en trozos, servidos con frijoles y tortillas recién hechas.",
+                    category: "Para Preparar",
+                    imagen: "huevo_jamon.jpg"
+                },
+                {
+                    id: 11,
+                    name: "Huevos con Tocino",
+                    price: 80,
+                    description: "Huevos revueltos con tocino crujiente, acompañados de frijoles y tortillas.",
+                    category: "Para Preparar",
+                    imagen: "huevo_tocino.PNG"
+                },
+                {
+                    id: 12,
+                    name: "Huevos Estrellados",
+                    price: 65,
+                    description: "Huevos fritos con la yema líquida, servidos con frijoles, papas y tortillas.",
+                    category: "Para Preparar",
+                    imagen: "huevo_estrellado.jpg"
+                },
+                {
+                    id: 13,
+                    name: "Huevos con Chorizo",
+                    price: 75,
+                    description: "Huevos revueltos con chorizo casero, acompañados de frijoles y tortillas.",
+                    category: "Para Preparar",
+                    imagen: "huevo_chorizo.webp"
+                },
+                {
+                    id: 14,
+                    name: "Huevos Revueltos",
+                    price: 65,
+                    description: "Huevos revueltos a la mexicana, servidos con frijoles y tortillas calientes.",
+                    category: "Para Preparar",
+                    imagen: "huevo_revuelto.jpg"
+                },
+                {
+                    id: 15,
+                    name: "Filete de Pescado Empanizado",
+                    price: 120,
+                    description: "Filete de pescado empanizado, dorado a la perfección. Servido con arroz y ensalada.",
+                    category: "Para Preparar",
+                    imagen: "filete_pescado.jpg"
+                },
+                {
+                    id: 16,
+                    name: "Bistec de Res Encebollado",
+                    price: 115,
+                    description: "Bistec de res a la plancha con cebolla caramelizada. Acompañado de frijoles y guarnición.",
+                    category: "Para Preparar",
+                    imagen: "bistec.jpg"
+                }
+            ];
+            
+            prepararContainer.innerHTML = '';
+            
+            productosEstaticos.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'menu-item';
+                
+                // Verificar si hay versión actualizada desde admin
+                const productsFromAdmin = getProducts();
+                const productFromAdmin = productsFromAdmin.find(p => p.name === product.name);
+                
+                // Usar precio actualizado del admin si existe
+                const precioActual = productFromAdmin ? productFromAdmin.price : product.price;
+                const categoriaActual = productFromAdmin ? productFromAdmin.category : product.category;
+                
+                // Usar la imagen del array estático
+                const imgSrc = product.imagen;
+                
+                productElement.innerHTML = `
+                    <div class="item-image">
+                        <img src="${imgSrc}" alt="${product.name}" 
+                             onerror="this.onerror=null; this.src='platillo_generico.jpg';">
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">${product.name}</h3>
+                        <p class="item-description">${product.description}</p>
+                        <p class="item-price">$${precioActual.toFixed(2)} MXN</p>
+                        <button class="add-to-cart" onclick="addToCart('${product.name.replace(/'/g, "\\'")}', ${precioActual}, '${categoriaActual.replace(/'/g, "\\'")}')">
+                            Agregar al Carrito
+                        </button>
+                    </div>
+                `;
+                prepararContainer.appendChild(productElement);
+            });
+        }
+
+        // ===== FUNCIONES DEL CARRITO =====
+        function addToCart(name, price, category, pedidoId = null) {
+            try {
+                console.log(`🛒 Agregando: ${name} - $${price}`);
+                
+                const products = getProducts();
+                
+                // Buscar producto para usar precio actualizado
+                let product = products.find(p => p.name === name && p.category === category);
+                
+                if (!product) {
+                    product = products.find(p => p.name === name);
+                    if (product) {
+                        category = product.category;
+                        price = product.price; // Usar precio actualizado
+                    }
+                }
+                
+                // Si existe en admin, usar su precio
+                if (product) {
+                    price = product.price;
+                }
+                
+                const actualPedidoId = pedidoId || 'pedido_' + Date.now();
+                
+                const existingItem = cart.find(item => 
+                    item.name === name && 
+                    item.category === category && 
+                    item.pedidoId === actualPedidoId
+                );
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    const cartItem = {
+                        name: name,
+                        price: price,
+                        category: category,
+                        quantity: 1,
+                        pedidoId: actualPedidoId
+                    };
+                    
+                    cart.push(cartItem);
+                }
+
+                localStorage.setItem('fondaLasFloresCart', JSON.stringify(cart));
+                updateCartCount();
+                showNotification(`${name} agregado al carrito ✅`);
+                return true;
+
+            } catch (error) {
+                console.error('💥 Error:', error);
+                showNotification('❌ Error al agregar', 'error');
+                return false;
+            }
+        }
+
+        function updateCartCount() {
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCount.textContent = totalItems;
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const existingNotifications = document.querySelectorAll('.custom-notification');
+            existingNotifications.forEach(notification => notification.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `custom-notification ${type === 'error' ? 'error' : ''}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '1';
+            }, 10);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        function openCartModal() {
+            document.getElementById('cartModal').style.display = 'flex';
+            updateCartDisplay();
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            if (!cartItems || !cartTotal) return;
+
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart-message"><p>Tu carrito está vacío</p></div>';
+                cartTotal.textContent = 'Total: $0.00 MXN';
+            } else {
+                let total = 0;
+                
+                // Agrupar por pedidoId
+                const pedidos = {};
+                cart.forEach((item, index) => {
+                    if (!pedidos[item.pedidoId]) {
+                        pedidos[item.pedidoId] = [];
+                    }
+                    pedidos[item.pedidoId].push({...item, originalIndex: index});
+                });
+
+                // Mostrar cada pedido
+                Object.values(pedidos).forEach((pedido, pedidoIndex) => {
+                    if (pedidoIndex > 0) {
+                        const separator = document.createElement('div');
+                        separator.className = 'pedido-separator';
+                        separator.textContent = '─── Pedido adicional ───';
+                        cartItems.appendChild(separator);
+                    }
+                    
+                    pedido.forEach(itemData => {
+                        const item = itemData;
+                        const index = itemData.originalIndex;
+                        
+                        const itemTotal = item.price * item.quantity;
+                        total += itemTotal;
+                        
+                        const cartItemElement = document.createElement('div');
+                        cartItemElement.className = 'cart-item';
+                        cartItemElement.innerHTML = `
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.name}</div>
+                                <div class="cart-item-category">${item.category}</div>
+                                <div class="cart-item-quantity">
+                                    <button class="quantity-btn" onclick="changeQuantity(${index}, ${item.quantity - 1})">-</button>
+                                    <span class="quantity-value">${item.quantity}</span>
+                                    <button class="quantity-btn" onclick="changeQuantity(${index}, ${item.quantity + 1})">+</button>
+                                </div>
+                            </div>
+                            <div class="cart-item-price">$${itemTotal.toFixed(2)}</div>
+                        `;
+                        cartItems.appendChild(cartItemElement);
+                    });
+                });
+                
+                cartTotal.textContent = `Total: $${total.toFixed(2)} MXN`;
+            }
+        }
+
+        function changeQuantity(index, newQuantity) {
+            if (newQuantity <= 0) {
+                cart.splice(index, 1);
+            } else {
+                cart[index].quantity = newQuantity;
+            }
+            localStorage.setItem('fondaLasFloresCart', JSON.stringify(cart));
+            updateCartDisplay();
+            updateCartCount();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío. Agrega algunos productos primero.');
+                return;
+            }
+            
+            closeCartModal();
+            document.getElementById('checkout-modal').style.display = 'flex';
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').style.display = 'none';
+        }
+
+        function processOrder() {
+            const name = document.getElementById('user-name').value;
+            const address = document.getElementById('user-address').value;
+            const phone = document.getElementById('user-phone').value;
+            const payment = document.getElementById('user-payment').value;
+
+            if (!name || !address || !phone || !payment) {
+                alert('Por favor, completa todos los campos del formulario.');
+                return;
+            }
+
+            let message = `¡Hola, me gustaría hacer un pedido! Aquí está la información:\n\n`;
+
+            const pedidos = {};
+            cart.forEach((item, index) => {
+                const pedidoId = item.pedidoId || 'sin_grupo';
+                if (!pedidos[item.pedidoId]) {
+                    pedidos[item.pedidoId] = [];
+                }
+                pedidos[item.pedidoId].push(item);
+            });
+
+            Object.values(pedidos).forEach((pedido, pedidoIndex) => {
+                if (pedidoIndex > 0) {
+                    message += `\n─── Pedido adicional ───\n`;
+                }
+                
+                pedido.forEach(item => {
+                    message += `• ${item.quantity} x ${item.name} - $${(item.price * item.quantity).toFixed(2)}\n`;
+                });
+            });
+
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            message += `\n*Total: $${subtotal.toFixed(2)} MXN*\n\n`;
+            message += `--- Datos del cliente ---\n`;
+            message += `*Nombre:* ${name}\n`;
+            message += `*Dirección:* ${address}\n`;
+            message += `*Teléfono:* ${phone}\n`;
+            message += `*Forma de pago:* ${payment}\n`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const phoneNumber = "524461445561";
+
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+
+            cart = [];
+            localStorage.setItem('fondaLasFloresCart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+            closeCheckoutModal();
+        }
+
+        // ===== SISTEMA DE ACTUALIZACIÓN DE PRECIOS =====
+        function updateAllPrices() {
+            const products = getProducts();
+            
+            // Actualizar precios en los botones
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                const menuItem = button.closest('.menu-item');
+                if (menuItem) {
+                    const titleElement = menuItem.querySelector('.item-title');
+                    if (titleElement) {
+                        const productName = titleElement.textContent.trim();
+                        const product = products.find(p => p.name === productName);
+                        if (product) {
+                            // Actualizar precio en display
+                            const priceElement = menuItem.querySelector('.item-price');
+                            if (priceElement) {
+                                priceElement.textContent = `$${product.price.toFixed(2)} MXN`;
+                            }
+                            
+                            // Actualizar onclick con nuevo precio
+                            button.setAttribute('onclick', `addToCart('${product.name.replace(/'/g, "\\'")}', ${product.price}, '${product.category.replace(/'/g, "\\'")}')`);
+                        }
+                    }
+                }
+            });
+        }
+
+        // ===== INICIALIZACIÓN =====
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Iniciando página de preparar...');
+            
+            // Actualizar año
+            document.getElementById('current-year').textContent = 
+                `© ${new Date().getFullYear()} Fonda Las Flores - Todos los derechos reservados`;
+            
+            updateCartCount();
+            loadPrepararProducts();
+            
+            // Actualizar precios cada 2 segundos
+            setInterval(updateAllPrices, 2000);
+            
+            // Recargar productos cada 3 segundos
+            setInterval(loadPrepararProducts, 3000);
+            
+            // Actualizar cuando se detecten cambios
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'fondaLasFloresProducts') {
+                    console.log('🔄 Cambios detectados en productos');
+                    loadPrepararProducts();
+                }
+            });
+        });
+
+        // ===== HACER FUNCIONES DISPONIBLES GLOBALMENTE =====
+        window.loadPrepararProducts = loadPrepararProducts;
+        window.updateAllPrices = updateAllPrices;
+        window.addToCart = addToCart;
+    </script>
+</body>
+</html>
